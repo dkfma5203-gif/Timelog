@@ -513,14 +513,12 @@
     }
 
     function mergeCategories(localCats, remoteCats) {
-      if (!Array.isArray(remoteCats) || !remoteCats.length) return localCats;
-      if (!Array.isArray(localCats) || !localCats.length) return remoteCats;
-      const map = new Map();
-      remoteCats.forEach((c) => map.set(c.id, JSON.parse(JSON.stringify(c))));
-      localCats.forEach((c) => {
-        if (!map.has(c.id)) map.set(c.id, JSON.parse(JSON.stringify(c)));
-      });
-      return Array.from(map.values());
+      const hasLocal = Array.isArray(localCats) && localCats.length > 0;
+      const hasRemote = Array.isArray(remoteCats) && remoteCats.length > 0;
+
+      if (hasLocal) return JSON.parse(JSON.stringify(localCats));
+      if (hasRemote) return JSON.parse(JSON.stringify(remoteCats));
+      return [];
     }
 
     function mergeLogsByDay(localState, remoteState, opts) {
